@@ -101,4 +101,28 @@ summary{cursor:pointer;color:var(--sage)}
 #credit{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;line-height:1.8;margin:6px 0}
 #credit a{unicode-bidi:isolate}
 @media(max-width:700px){#playback{width:min(74vw,340px)}}
+.draft-card{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;border:1px solid var(--edge);border-radius:12px;padding:15px;margin:16px 0;background:#252c27}
+.draft-preview{width:96px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:#17211b;color:var(--sage);font-size:36px}
+.draft-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.draft-info h2{font-size:19px;margin:0 0 5px}
+.draft-info p{margin:0;color:var(--sage)}
+.draft-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.draft-actions button{flex:1}
+.draft-notice{color:#e6cca2;border-inline-start:2px solid #e6cca2;padding:8px 12px;margin:0 0 12px}
+.draft-notice button{margin-top:8px}
+#reuseDesign{display:block;width:100%;margin-top:14px;color:var(--sage)}
+.background-browser-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;max-width:1050px;margin:24px auto;padding:0 12px}
+.background-browser-card{min-width:0;border:1px solid var(--line,#38443e);border-radius:14px;padding:10px;background:var(--panel,#202923)}
+.background-browser-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
+.background-browser-card h2,.background-browser-preview h2{font-size:1rem;margin:10px 0 4px}
+.background-browser-card small{display:block;min-height:1.4em;color:var(--muted,#b3bcb5)}
+.background-browser-card button,.background-browser-preview button{margin-top:10px;min-height:44px}
+.background-browser-preview{max-width:760px;margin:24px auto;padding:12px}
+.background-browser-preview video{display:block;width:100%;max-height:65vh;background:#080b09;border-radius:12px}
+.background-browser-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1050px;margin:18px auto 0;padding:0 12px}
+.background-browser-tools input,.background-browser-tools select{flex:1;min-width:140px;min-height:44px}
+.background-browser-tools small{width:100%;color:var(--muted,#b3bcb5)}
+.background-card-actions{display:flex;gap:8px}.background-card-actions button:first-child{flex:1}.background-card-actions button:last-child{min-width:48px;font-size:1.3rem}
+#backgroundsTab[aria-pressed=true]{color:var(--gold,#e7c779)}
+@media(max-width:520px){.background-browser-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 8px}.background-browser-preview button{width:100%}}
 

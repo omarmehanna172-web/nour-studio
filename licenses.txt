@@ -1570,7 +1570,7 @@ compatible with the LGPL.
 Nour · Sources and acknowledgements
 Quran text: Tanzil Uthmani 1.1, https://tanzil.net/ (see tanzil.txt).
 Audio is retrieved on demand from MP3Quran (https://mp3quran.net/) and Way2Quran (https://way2quran.com/). Recording credits appear with each selection. No blanket rights for third-party uploads are granted here.
-Optional timing fingerprints derived from Voltaro Studio, https://huggingface.co/datasets/voltarostudio/quran-word-timings-mp3quran (CC BY 4.0 https://creativecommons.org/licenses/by/4.0/). Filtered to matching Hafs recordings. Timing rows are checked for confidence, bounds, and coverage.
+Shared optional timing metadata and fingerprints adapted from Voltaro Studio, https://huggingface.co/datasets/voltarostudio/quran-word-timings-mp3quran (v3.8, revision 42b486914413cddeb157b71ef60839d4aa2d4551, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/). Filtered to matching Hafs recordings, verified against Tanzil word sequences, and checked for confidence, bounds, and coverage. Includes derived timing intervals, not recordings or the upstream Quran text.
 Alignment adapted from quran-word-align https://github.com/voltarostudio/quran-word-align (MIT). Model by Abdou https://huggingface.co/Abdou/quran-asr-tiny (MIT).
 ONNX Runtime Web https://github.com/microsoft/onnxruntime (MIT).
 MPEG decoder Copyright 2021-2025 Ethan Halsall, https://github.com/eshaz/wasm-audio-decoders (MIT) based on mpg123 https://www.mpg123.de/ (LGPL 2.1). Source and rebuild instructions available from those projects.

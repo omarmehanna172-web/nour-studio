@@ -8,14 +8,21 @@
 <link rel="modulepreload" href="nour-BYBX5BN4.js" integrity="sha384-PPNqv1hmN+vV25vW8Cc578LzndLw4U5l1jVDlA7F5uKL4UTPmB60yrB+rWgl/kG0">
 <title>نور • استوديو التلاوات</title>
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css?v=3a545b7bfa24" integrity="sha384-OlRbe/okNscKwbrcb4u+20j4B00BvcBKevRQFFTEfaC7tWJtEX8NusNcawDVW8ew">
-<header><div><img src="logo.svg" alt="" width="37">نور</div><span>استوديو التلاوات</span><button id="reset">مشروع جديد ＋</button></header>
-<main>
+<link rel="stylesheet" href="style.css?v=e33967d0563c" integrity="sha384-4zln0FY8YdAAlbdpE/dc5FhuTBY5Umq25WCDn5HL8ZvVktMAATb6yiZmwesw56M1">
+<header><div><img src="logo.svg" alt="" width="37">نور</div><span>استوديو التلاوات</span><button type="button" id="backgroundsTab" aria-pressed="false">خلفيات</button><button id="reset">مشروع جديد ＋</button></header>
+<main id="wizardPanel">
 <div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="body">
 <article>
 <small id="count">جارٍ فتح المكتبة…</small>
 <h1 id="heading">التلاوة والآيات</h1>
+<div class="draft-card" id="draftCard" hidden>
+<div class="draft-preview"><img id="draftThumb" alt="" hidden><span id="draftIcon" aria-hidden="true">▧</span></div>
+<div class="draft-info"><h2>متابعة مشروعك الأخير</h2><p id="draftRange"></p><small id="draftScene"></small></div>
+<div class="draft-actions"><button class="primary" id="resumeDraft">متابعة المشروع</button><button id="newDraft">مشروع جديد</button></div>
+</div>
+<div id="customRequired" class="draft-notice" role="status" hidden><span id="missingBackgroundText">أعد اختيار فيديو الخلفية من جهازك للمتابعة.</span> <button id="reselectVideo" type="button">اختيار الخلفية</button></div>
+<small id="draftUnavailable" hidden>تعذّر حفظ المشروع على هذا الجهاز. يمكنك متابعة العمل.</small>
 <form hidden>
 <section>
 <label>القارئ<select id="reader"></select></label>
@@ -70,6 +77,7 @@
 </section>
 </form>
 <div id="downloads" hidden></div>
+<button id="reuseDesign" hidden>استخدم نفس التصميم</button>
 </article>
 <aside hidden>
 <div id="frame"><video id="bg" muted playsinline loop></video><canvas id="canvas"></canvas></div>
@@ -83,9 +91,10 @@
 <footer><a href="https://tanzil.net/">مشروع تنزيل</a> · الرسم العثماني · <a href="tanzil.txt">حقوق النص</a> · <a href="licenses.txt">التراخيص والمصادر</a><div id="credit"></div>
 <small>يبقى فيديوك على جهازك. يطلب نور التلاوة والتوقيت من مصادر خارجية. راجع النص والتوقيت وحقوق التسجيل قبل النشر.</small></footer>
 </main>
+<main id="backgroundsPanel" hidden aria-label="الخلفيات"></main>
 <dialog aria-label="بحث" id="picker">
 <div class="row"><input type="search" id="filter" aria-label="بحث" autocomplete="off"><button id="close" aria-label="إغلاق">×</button></div>
 <div id="matches"></div>
 </dialog>
-<script type="module" src="app.js?v=e41529350c63" integrity="sha384-5BUpNQxjlLRp5OjrMYueh/Y5VCvReo7XcAgiyCTSHaw/lS6Gco+6DwhASELi+c7Z"></script>
+<script type="module" src="app.js?v=0b39e34dd898" integrity="sha384-CznjTdiYcUCvmC03OErrKFwCagFKjANReafm0z8t8Sa1aVRAL+J628NjrMKcgiAu"></script>
 </html>
