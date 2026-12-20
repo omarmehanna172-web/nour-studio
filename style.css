@@ -98,5 +98,7 @@ summary{cursor:pointer;color:var(--sage)}
 #batchPanel small,footer small,#analysisNote{display:block;margin-top:8px;font-size:13px}
 #busy,#status:not(:empty){position:sticky;bottom:64px;background:var(--base);padding:8px 0;z-index:3}
 #busy{bottom:0}
+#credit{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;line-height:1.8;margin:6px 0}
+#credit a{unicode-bidi:isolate}
 @media(max-width:700px){#playback{width:min(74vw,340px)}}
 

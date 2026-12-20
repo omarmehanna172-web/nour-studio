@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' blob: https://*.mp3quran.net https://way2quran.com https://media.way2quran.com https://huggingface.co; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b211e">
 <title>نور • استوديو التلاوات</title>
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3a545b7bfa24" integrity="sha384-OlRbe/okNscKwbrcb4u+20j4B00BvcBKevRQFFTEfaC7tWJtEX8NusNcawDVW8ew">
 <header><div><img src="logo.svg" alt="" width="37">نور</div><span>استوديو التلاوات</span><button id="reset">مشروع جديد ＋</button></header>
 <main>
 <div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -78,11 +80,11 @@
 <div id="busy" hidden><progress max="1"></progress><button id="cancel">إلغاء</button></div>
 <nav hidden><button id="prev">السابق</button><time id="duration"></time><button class="primary" id="next">التالي ←</button><a class="primary" id="download" hidden>تحميل الفيديو ↓</a></nav>
 <footer><a href="https://tanzil.net/">مشروع تنزيل</a> · الرسم العثماني · <a href="tanzil.txt">حقوق النص</a> · <a href="licenses.txt">التراخيص والمصادر</a><div id="credit"></div>
-<small>تجري المعالجة على جهازك. راجع النص والتوقيت وحقوق التسجيل قبل النشر.</small></footer>
+<small>يبقى فيديوك على جهازك. يطلب نور التلاوة والتوقيت من مصادر خارجية. راجع النص والتوقيت وحقوق التسجيل قبل النشر.</small></footer>
 </main>
 <dialog aria-label="بحث" id="picker">
 <div class="row"><input type="search" id="filter" aria-label="بحث" autocomplete="off"><button id="close" aria-label="إغلاق">×</button></div>
 <div id="matches"></div>
 </dialog>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=389785f22f88" integrity="sha384-OJeF8i+ISOODVTamcrONiQioSsOX/mY9ABbRGvDD3TAInGdP5sD3+SMS/uNvVQNy"></script>
 </html>
