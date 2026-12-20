@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b211e">
+<title>نور • استوديو التلاوات</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<header><div><img src="logo.svg" alt="" width="37">نور</div><span>استوديو التلاوات</span><button id="reset">مشروع جديد ＋</button></header>
+<main>
+<div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="body">
+<article>
+<small id="count">جارٍ فتح المكتبة…</small>
+<h1 id="heading">التلاوة والآيات</h1>
+<form hidden>
+<section>
+<label>القارئ<select id="reader"></select></label>
+<label>السورة<select id="chapter"></select></label>
+<div class="row"><label>من الآية<select id="first"></select></label><label>إلى الآية<select id="last"></select></label></div>
+<button type="button" id="all">اختيار السورة كاملة</button>
+<small id="analysisNote" hidden>لا يتوفر توقيت جاهز. سنحلّل التلاوة من البداية حتى الآية المطلوبة عند المتابعة. قد يستغرق ذلك عدة دقائق.</small>
+<div id="estimate" aria-live="polite" hidden>
+<div id="timing"></div>
+<small id="advice"></small>
+<button type="button" id="shorten" hidden></button>
+</div>
+<blockquote id="verse"></blockquote>
+</section>
+<section hidden>
+<div id="scenes"></div>
+<label class="upload">＋ فيديو من جهازي<input type="file" id="file" accept="video/*"></label>
+<div class="row"><button type="button" id="random">↻ بداية عشوائية</button><label>البداية بالثواني<input type="number" id="offset" min="0" step="0.1" value="0"></label></div>
+<label>صوت القارئ <output></output><input type="range" id="voice" value="100"></label>
+<label>صوت الطبيعة <output></output><input type="range" id="ambient" value="10"></label>
+</section>
+<section hidden>
+<div id="modes"></div>
+<label hidden id="groups">عدد الكلمات<select id="group"><option>2</option><option selected>3</option><option>4</option></select></label>
+<small id="fallback"></small>
+<div class="row"><label>الخط<select id="font"><option value="Amiri">أميري قرآن</option><option value="Scheherazade">شهرزاد</option><option value="Lateef">لطيف</option></select></label>
+<label>حركة النص<select id="motion"><option value="none">بدون حركة</option><option value="fade">تلاشٍ</option></select></label></div>
+<label>حجم الخط <output></output><input id="size" type="range" min="70" max="150" value="100"></label>
+<small>اسحب النص على المعاينة لتغيير موضعه</small>
+<div class="row"><label>لون النص<input type="color" id="ink" value="#fffdf5"></label><label>لون التمييز<input type="color" id="accent" value="#e7c779"></label><label>لون الحدود<input type="color" id="border" value="#020807"></label></div>
+<label class="check"><input id="marks" type="checkbox">إظهار علامات الوقف والسجدة</label>
+<details><summary>الحدود والظل والقوالب</summary>
+<div class="row"><label>الحدود <output></output><input type="range" id="stroke" min="0" max="10" value="4"></label>
+<label>الظل <output></output><input type="range" id="shadow" min="0" max="12" value="4"></label></div>
+<div class="row"><input id="presetName" placeholder="اسم القالب" aria-label="اسم القالب" maxlength="32"><button type="button" id="save">حفظ</button></div>
+<div id="presets"></div></details>
+</section>
+<section hidden>
+<label>بداية الفيديو<select id="intro"></select></label><label>نهاية الفيديو<select id="outro"></select></label>
+<label>مدة التلاشي بالثواني <output></output><input type="range" min=".2" max="2" step=".1" value=".5" id="fade"></label>
+</section>
+<section hidden>
+<div id="summary"></div>
+<label>مقاس الفيديو<select id="aspect"><option value="vertical">عمودي · تيك توك وشورتس ‎9:16</option><option value="wide">أفقي · يوتيوب ‎16:9</option></select></label>
+<label>الجودة<select id="quality"><option value="1080">1080p</option><option value="720">720p</option></select></label>
+<details id="batchPanel"><summary>إنشاء عدة فيديوهات</summary>
+<label class="check"><input id="split" type="checkbox">تقسيم الآيات المحددة إلى مقاطع متتالية</label>
+<label>المدة المستهدفة لكل مقطع بالثواني<input type="number" id="target" value="60" min="1" step="1"></label>
+<small>تبقى الآية الطويلة كاملة مهما كانت مدتها. تتغير بداية الخلفية بين المقاطع.</small>
+<div id="plan"></div></details>
+<label class="check"><input type="checkbox" id="deepCheck">فحص كل الإطارات والصوت بعد الإنشاء (يستغرق وقتًا إضافيًا)</label>
+</section>
+</form>
+<div id="downloads" hidden></div>
+</article>
+<aside hidden>
+<div id="frame"><video id="bg" muted playsinline loop></video><canvas id="canvas"></canvas></div>
+<video controls playsinline id="finished" hidden></video>
+<div id="playback"><button id="play" aria-label="تشغيل المعاينة">▶</button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="موضع المعاينة"><time id="current">0:00</time></div>
+</aside>
+</div>
+<div id="status" role="status"></div>
+<div id="busy" hidden><progress max="1"></progress><button id="cancel">إلغاء</button></div>
+<nav hidden><button id="prev">السابق</button><time id="duration"></time><button class="primary" id="next">التالي ←</button><a class="primary" id="download" hidden>تحميل الفيديو ↓</a></nav>
+<footer><a href="https://tanzil.net/">مشروع تنزيل</a> · الرسم العثماني · <a href="tanzil.txt">حقوق النص</a> · <a href="licenses.txt">التراخيص والمصادر</a><div id="credit"></div>
+<small>تجري المعالجة على جهازك. راجع النص والتوقيت وحقوق التسجيل قبل النشر.</small></footer>
+</main>
+<dialog aria-label="بحث" id="picker">
+<div class="row"><input type="search" id="filter" aria-label="بحث" autocomplete="off"><button id="close" aria-label="إغلاق">×</button></div>
+<div id="matches"></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</html>
